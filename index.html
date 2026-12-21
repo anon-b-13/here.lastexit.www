@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lastexit.here</title>
+<meta name="description" content="lastexit.here is not open yet.">
+<style>
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url(fonts/courier-prime-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700; font-display: swap; src: url(fonts/courier-prime-700-normal.woff2) format("woff2"); }
+:root { --desk: #23262a; --paper: #f1ead8; --ink: #2a2723; --bar: #121212; --stamp: #b3261e; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 5vmin 4vmin;
+  background: var(--desk); color: var(--ink); font: 400 clamp(.95rem, 2.4vw, 1.15rem)/1.75 "Courier Prime", monospace;
+}
+.sheet {
+  position: relative; width: min(40rem, 100%); padding: clamp(1.5rem, 6vw, 3.5rem);
+  background: var(--paper); box-shadow: 0 1.2rem 2.5rem #0008; transform: rotate(-.6deg);
+}
+h1 { margin: 0 0 1.5rem; font-size: 1.6em; font-weight: 700; letter-spacing: .3em; text-align: center; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 0 1.2em; margin: 0 0 1.5rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--ink); }
+dt { font-weight: 700; }
+dd { margin: 0; }
+p { margin: 0 0 1.2em; }
+.r { background: var(--bar); color: transparent; user-select: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.stamp {
+  position: absolute; right: 9%; bottom: 3.2rem; margin: 0; padding: .1em .45em;
+  border: .18em double var(--stamp); color: var(--stamp); font-size: 2.4em; font-weight: 700; letter-spacing: .12em;
+  transform: rotate(-14deg); opacity: .82; mix-blend-mode: multiply; pointer-events: none;
+}
+footer { display: flex; justify-content: space-between; margin-top: 6.5rem; font-size: .8em; opacity: .7; }
+@media (prefers-reduced-motion: no-preference) {
+  .r { background: linear-gradient(var(--bar) 0 0) no-repeat left / 0 100%; color: var(--ink); animation: redact .35s forwards; }
+  @keyframes redact { 60% { color: var(--ink); } to { background-size: 100% 100%; color: transparent; } }
+  .stamp { animation: thump .25s 3.2s backwards cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes thump { from { opacity: 0; transform: rotate(-14deg) scale(2.2); } }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <h1>MEMORANDUM</h1>
+  <dl>
+    <dt>TO:</dt><dd><span class="r" aria-hidden="true">All visitors, regional</span></dd>
+    <dt>FROM:</dt><dd><span class="r" aria-hidden="true">Office of the undersigned</span></dd>
+    <dt>RE:</dt><dd>lastexit.here</dd>
+  </dl>
+  <p>The <span class="r" aria-hidden="true">proposed and fully funded</span> site at lastexit.here is <span class="r" aria-hidden="true">at this point in time</span> not <span class="r" aria-hidden="true">expected to be</span> open yet.</p>
+  <p><span class="r" aria-hidden="true">Following review by the committee,</span> Nothing <span class="r" aria-hidden="true">of interest</span> here is ready <span class="r" aria-hidden="true">for release under section 4(b)</span>.</p>
+  <p><span class="r" aria-hidden="true">Interested parties should</span> Please come back later.</p>
+  <p class="stamp" aria-hidden="true">WITHHELD</p>
+  <footer><span>Copy 1 of 1</span><span>Page 1 of 1</span></footer>
+</main>
+<script>
+// stagger the redaction bars top to bottom
+document.querySelectorAll(".r").forEach(function (r, i) { r.style.animationDelay = (.5 + i * .3) + "s"; });
+</script>
+</body>
+</html>
